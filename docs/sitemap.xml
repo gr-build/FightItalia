@@ -2,13 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mmaoggi.it/</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://mmaoggi.it/eventi.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2840,7 +2840,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/lottatore/mehemmedeli-osmanli.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3260,7 +3260,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/lottatore/park-bo-hyun.html</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4915,14 +4915,14 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://mmaoggi.it/evento/ufc-fight-night-adesanya-vs-imavov.html</loc>
-    <lastmod>2026-11-11</lastmod>
+    <loc>https://mmaoggi.it/evento/ufc-fight-night-295.html</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://mmaoggi.it/evento/ufc-fight-night-adesanya-vs-magomedov.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <loc>https://mmaoggi.it/evento/ufc-fight-night-adesanya-vs-imavov.html</loc>
+    <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
