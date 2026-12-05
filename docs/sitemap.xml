@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/tutti-i-lottatori.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -296,7 +296,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/lottatore/alice-pereira.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1286,7 +1286,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/lottatore/elise-reed.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2007,6 +2007,12 @@
   <url>
     <loc>https://mmaoggi.it/lottatore/jordan-leavitt.html</loc>
     <lastmod>2026-10-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mmaoggi.it/lottatore/jorge-masvidal.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3338,7 +3344,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/lottatore/puja-tomar.html</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4394,7 +4400,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/evento/ufc-251.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -4454,7 +4460,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/evento/ufc-261.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -4520,7 +4526,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/evento/ufc-272.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -4610,7 +4616,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/evento/ufc-287.html</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
