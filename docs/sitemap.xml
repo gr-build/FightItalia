@@ -2,13 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mmaoggi.it/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://mmaoggi.it/eventi.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -548,7 +548,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/lottatore/beno-t-saint-denis.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1112,7 +1112,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/lottatore/davey-grant.html</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1130,7 +1130,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/lottatore/deiveson-figueiredo.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1964,7 +1964,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/lottatore/john-casta-eda.html</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3350,7 +3350,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/lottatore/quentin-pasley.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3626,7 +3626,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/lottatore/roque-conceicao.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -5047,14 +5047,14 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://mmaoggi.it/evento/ufc-fight-night-bonfim-vs-brady.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://mmaoggi.it/evento/ufc-fight-night-bonfim-vs-brown.html</loc>
+    <lastmod>2026-10-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://mmaoggi.it/evento/ufc-fight-night-bonfim-vs-brown.html</loc>
-    <lastmod>2026-10-31</lastmod>
+    <loc>https://mmaoggi.it/evento/ufc-fight-night-brady-vs-bonfim.html</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
