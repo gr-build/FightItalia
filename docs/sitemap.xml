@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/tutti-i-lottatori.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -620,7 +620,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/lottatore/brad-tavares.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1225,12 +1225,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mmaoggi.it/lottatore/douglas-silva-de-andrade.html</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://mmaoggi.it/lottatore/drakkar-klose.html</loc>
     <lastmod>2026-10-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -1497,12 +1491,6 @@
   <url>
     <loc>https://mmaoggi.it/lottatore/gianni-vazquez.html</loc>
     <lastmod>2026-10-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mmaoggi.it/lottatore/giga-chikadze.html</loc>
-    <lastmod>2026-11-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2385,12 +2373,6 @@
   <url>
     <loc>https://mmaoggi.it/lottatore/lee-chang-ho.html</loc>
     <lastmod>2026-10-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://mmaoggi.it/lottatore/lee-jeong-yeong.html</loc>
-    <lastmod>2026-11-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4231,12 +4213,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mmaoggi.it/lottatore/william-gomis.html</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://mmaoggi.it/lottatore/xiao-long.html</loc>
     <lastmod>2026-10-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -4358,7 +4334,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/evento/ufc-248.html</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -4496,7 +4472,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/evento/ufc-271.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -4694,7 +4670,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/evento/ufc-304.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -4856,7 +4832,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/evento/ufc-331.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -5312,7 +5288,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/evento/ufc-fight-night-holloway-vs-the-korean-zombie.html</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -5432,7 +5408,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/evento/ufc-fight-night-moraes-vs-sandhagen.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -5444,7 +5420,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/evento/ufc-fight-night-moreno-vs-kavanagh.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -5588,7 +5564,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/evento/ufc-fight-night-santos-vs-walker.html</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -5768,7 +5744,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/evento/ufc-on-abc-rozenstruik-vs-almeida.html</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -5804,7 +5780,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/evento/ufc-on-espn-barboza-vs-chikadze.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -5852,7 +5828,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/evento/ufc-on-espn-chiesa-vs-magny.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -5876,7 +5852,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/evento/ufc-on-espn-dos-anjos-vs-fiziev.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -5948,7 +5924,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/evento/ufc-on-espn-kattar-vs-chikadze.html</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -5996,7 +5972,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/evento/ufc-on-espn-machado-garry-vs-prates.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -6038,13 +6014,13 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/evento/ufc-on-espn-overeem-vs-harris.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://mmaoggi.it/evento/ufc-on-espn-perez-vs-taira.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -6056,7 +6032,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/evento/ufc-on-espn-reyes-vs-proch-zka.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -6074,7 +6050,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/evento/ufc-on-espn-royval-vs-kape.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -6104,7 +6080,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/evento/ufc-on-espn-santos-vs-teixeira.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -7736,7 +7712,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/incontro/ufc-331-joanderson-brito-vs-giga-chikadze.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -10664,7 +10640,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/incontro/ufc-fight-night-moreno-vs-kavanagh-javier-reyes-vs-douglas-silva-de-andrade.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -11762,7 +11738,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/incontro/ufc-on-abc-hill-vs-rountree-jr-mohammed-usman-vs-hamdy-abdelwahab.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -12164,7 +12140,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/incontro/ufc-on-espn-machado-garry-vs-prates-david-onama-vs-giga-chikadze.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -12332,7 +12308,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/incontro/ufc-on-espn-royval-vs-kape-kevin-vallejos-vs-giga-chikadze.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
