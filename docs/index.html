@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/png" href="img/favicon-64.png?v=2">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" sizes="96x96" href="img/favicon-96.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0a0a0d">
+<meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -26,52 +26,29 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mmaoggi.it/#sito","name":"MMA Oggi","url":"https://mmaoggi.it/","inLanguage":"it"},{"@type":"Organization","@id":"https://mmaoggi.it/#org","name":"MMA Oggi","url":"https://mmaoggi.it/","logo":"https://mmaoggi.it/img/icon-512.png","sameAs":["https://www.instagram.com/mmaoggi/","https://www.tiktok.com/@mmaoggi"]}]}</script>
 <link rel="stylesheet" href="css/fonts.css?v=1">
 <link rel="stylesheet" href="css/style.css?v=202610181710">
+<link rel="stylesheet" href="css/home.css?v=3">
 <script defer data-domain="mmaoggi.it" src="https://plausible.io/js/script.js"></script>
-<script>try{var t=localStorage.getItem("tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
-<body>
+<body class="home-angoli">
 
 <header id="site-header" class="site-header"></header>
 
-<div class="container">
-  <div class="home-layout">
-    <section class="hero home-hero">
-      <div class="ring-bg" aria-hidden="true"></div>
-      <h1>Il database <span class="accent">MMA</span> più aggiornato in Italia</h1>
-      <p class="hero-sub-desktop">Statistiche, record e confronti su tutti i lottatori del roster UFC attuale — dati verificabili, aggiornati regolarmente.</p>
-      <a id="countdown-evento" class="countdown-evento" hidden></a>
-      <a class="sfida-banner" id="sfida-banner" href="sfida.html" aria-label="Sfida del giorno: 5 domande di cultura MMA"></a>
-      <p class="hero-tagline-mobile">🥊 720 lottatori UFC. Tutti i numeri. Un posto solo.</p>
-      <div class="stat-strip" id="stat-strip"></div>
+<main id="home">
+  <div class="ring" id="ring"><div class="ang r"></div><div class="ang b"></div></div>
+  <div class="w">
+    <a class="vai" id="vai" href="eventi.html">Vai ai prossimi eventi</a>
+    <section class="intro">
+      <h1>Il database MMA più aggiornato in Italia</h1>
+      <p>Statistiche, record e confronti su <span id="quanti">tutti i</span> lottatori UFC. Dati verificabili, aggiornati regolarmente.</p>
+      <a class="cerca" href="lottatori.html">Cerca un lottatore</a>
     </section>
-
-    <aside class="home-aside">
-      <div class="evento-widget">
-        <div class="evento-widget-titolo">📅 Prossimi eventi</div>
-        <div id="prossimi-mini"></div>
-        <a class="evento-widget-tutti" href="eventi.html">Guarda altri fight passati →</a>
-      </div>
-    </aside>
-
-    <div class="home-lottatori">
-      <div class="section-title" style="margin-top:0;">In evidenza</div>
-      <div id="in-evidenza" class="champ-grid evidenza-riga"></div>
-      <p id="riassunto-nota" style="font-size:12px; color:var(--text-muted); margin:-6px 0 0;"></p>
-      <p class="hero-sub-mobile">Statistiche, record e confronti su tutti i lottatori del roster UFC attuale — dati verificabili, aggiornati regolarmente.</p>
-
-      <a class="home-tutti-lottatori" href="lottatori.html">Cerca tra tutti i lottatori →</a>
-    </div>
+    <div id="corpo" class="vuoto"></div>
   </div>
-
-  <a class="sfida-banner" id="sfida-banner" href="sfida.html" aria-label="Sfida del giorno: 5 domande di cultura MMA"></a>
-</div>
+</main>
 
 <!--seo:inizio--><div class="container"><nav class="elenco-seo" aria-label="Esplora MMA Oggi"><h2>Esplora MMA Oggi</h2><h3>Sezioni</h3><ul><li><a href="lottatori.html">Tutti i lottatori UFC</a></li><li><a href="tutti-i-lottatori.html">Elenco A-Z dei lottatori</a></li><li><a href="eventi.html">Calendario eventi UFC</a></li><li><a href="confronto.html">Confronto tra lottatori</a></li><li><a href="campioni.html">Campioni UFC</a></li><li><a href="ranking.html">Ranking UFC</a></li><li><a href="news.html">Notizie MMA</a></li><li><a href="europa.html">MMA in Europa</a></li><li><a href="giochi.html">Giochi di MMA</a></li><li><a href="sfida.html">Sfida del giorno</a></li></ul><h3>Prossimi eventi</h3><ul><li><a href="evento/ufc-fight-night-moicano-vs-nolan.html">UFC Fight Night: Moicano vs. Nolan</a> (31 ottobre 2026)</li><li><a href="evento/ufc-fight-night-bonfim-vs-brady.html">UFC Fight Night: Bonfim vs. Brady</a> (7 novembre 2026)</li><li><a href="evento/ufc-334.html">UFC 334: Gane vs. Hokit</a> (14 novembre 2026)</li><li><a href="evento/ufc-fight-night-proch-zka-vs-stirling.html">UFC Fight Night: Procházka vs. Stirling</a> (21 novembre 2026)</li></ul><h3>Ultimi eventi</h3><ul><li><a href="evento/ufc-333.html">UFC 333: Volkanovski vs. Evloev</a> (24 ottobre 2026)</li><li><a href="evento/ufc-fight-night-buckley-vs-malott.html">UFC Fight Night: Buckley vs. Malott</a> (17 ottobre 2026)</li><li><a href="evento/ufc-fight-night-allen-vs-duncan.html">UFC Fight Night: Allen vs. Duncan</a> (10 ottobre 2026)</li></ul><h3>Campioni UFC in carica</h3><ul><li><a href="lottatore/ciryl-gane.html">Ciryl Gane</a></li><li><a href="lottatore/carlos-ulberg.html">Carlos Ulberg</a></li><li><a href="lottatore/sean-strickland.html">Sean Strickland</a></li><li><a href="lottatore/islam-makhachev.html">Islam Makhachev</a></li><li><a href="lottatore/justin-gaethje.html">Justin Gaethje</a></li><li><a href="lottatore/alexander-volkanovski.html">Alexander Volkanovski</a></li><li><a href="lottatore/petr-yan.html">Petr Yan</a></li><li><a href="lottatore/joshua-van.html">Joshua Van</a></li><li><a href="lottatore/kayla-harrison.html">Kayla Harrison</a></li><li><a href="lottatore/nat-lia-silva-fighter.html">Natália Silva</a></li><li><a href="lottatore/mackenzie-dern.html">Mackenzie Dern</a></li></ul></nav></div><!--seo:fine-->
 <footer id="site-footer" class="site-footer"></footer>
 
-<script type="module" src="js/roster.js?v=202610181710"></script>
-<script type="module" src="js/home-switch.js?v=202610181710"></script>
-<script type="module" src="js/sfida-banner.js?v=202610181710"></script>
-<script type="module" src="js/countdown.js?v=202610181710"></script>
+<script type="module" src="js/home.js?v=202610181710"></script>
 </body>
 </html>
