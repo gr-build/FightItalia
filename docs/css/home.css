@@ -34,9 +34,7 @@
    Vale solo per la home (body.home-angoli). Testata e fondo pagina restano quelli di common.js. */
 body.home-angoli{--fondo:#000;--testo:#fff;--piano:#191919;--quieto:#b0b0b0;--riga:#333;--rosso:#d20a0a;--blu:#fff;--suR:#fff;--suB:#000;--striscia:#d20a0a;--suS:#fff;--testata:#000;--barraB:#fff;--rossoT:#ff4a43;--bluT:#fff;
 --bg:var(--fondo);--bg-elevated:var(--piano);--bg-elevated-2:var(--piano);--border:var(--riga);--border-soft:var(--riga);--text:var(--testo);--text-secondary:var(--quieto);--text-muted:var(--quieto);--accent:var(--rossoT);--accent-hover:var(--rossoT);--font-display:"Big Shoulders Display",sans-serif;--font-body:"Schibsted Grotesk",sans-serif;font-size:16px;line-height:1.5}
-[data-theme=light] body.home-angoli{--fondo:#fff;--testo:#000;--piano:#f0f0f0;--quieto:#585858;--riga:#d0d0d0;--blu:#000;--suB:#fff;--barraB:#000;--rossoT:#c40909;--bluT:#000}
-/* testata sempre scura: il logo e' bianco */
-.home-angoli .site-header,[data-theme=light] .home-angoli .site-header{--testo:#fff;--quieto:#c4c4c4;--piano:#191919;--riga:#3a3a3a;--rossoT:#ff4a43;--text:#fff;--text-secondary:#c4c4c4;--text-muted:#c4c4c4;--bg-elevated:#191919;--border:#3a3a3a;--accent:#ff4a43;background:var(--testata);color:#fff;backdrop-filter:none;border:0}
+.home-angoli .site-header{--testo:#fff;--quieto:#c4c4c4;--piano:#191919;--riga:#3a3a3a;--rossoT:#ff4a43;--text:#fff;--text-secondary:#c4c4c4;--text-muted:#c4c4c4;--bg-elevated:#191919;--border:#3a3a3a;--accent:#ff4a43;background:var(--testata);color:#fff;backdrop-filter:none;border:0}
 .home-angoli .site-header .nav-links a{font-family:var(--font-body);font-size:15.5px;font-weight:600;letter-spacing:0;text-transform:none;min-height:44px;display:flex;align-items:center}
 .home-angoli .site-header .brand{font-family:var(--font-body);font-size:18px;letter-spacing:0;text-transform:none}
 .home-angoli .site-footer{background:var(--piano);margin-top:64px;border:0;font-size:14.5px}
@@ -170,3 +168,15 @@ body.home-angoli{--fondo:#000;--testo:#fff;--piano:#191919;--quieto:#b0b0b0;--ri
 #home .ang.b{background:radial-gradient(circle at 37% 48%,#5a5a5a,#1a1a1a 48%,#000 76%) #000;color:#fff}
 #home #vai{background:var(--rosso);color:#fff}
 #home .sf{border-right-color:var(--testo)}
+/* differenza e "Come puo' finire" */
+#home .rg p b small{font:600 15px/1 "Schibsted Grotesk",sans-serif;color:var(--quieto);margin:0 8px}
+#home .cf2{margin-top:36px;min-height:330px}#home .cf2 h3{font:900 38px/1 "Big Shoulders Display",sans-serif;margin:0 0 14px;text-transform:none;letter-spacing:0;color:var(--testo)}
+#home .cs{display:grid;grid-template-columns:1fr 1fr}#home .cs button{min-height:48px;padding:6px 10px;background:var(--piano);font-weight:600;text-align:center;line-height:1.2}#home .cs button[aria-pressed=true]{background:var(--testo);color:var(--fondo)}#home .cs button[data-l=a][aria-pressed=true]{background:var(--rosso);color:#fff}
+#home .ci{display:flex;justify-content:space-between;gap:20px;font-size:14.5px;color:var(--quieto);line-height:1.3;margin:16px 0 4px}#home .ci span{max-width:46%}#home .ci span:last-child{text-align:right}
+#home .cm{border-bottom:1px solid var(--riga)}#home .cm>button{width:100%;padding:14px 0 16px;display:block}#home .cm>button:active{background:var(--piano)}
+#home .cr{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline}#home .cr b{font:900 40px/1 "Big Shoulders Display",sans-serif}#home .cr b:last-child{text-align:right}#home .cr b small{font:400 14.5px/1 "Schibsted Grotesk",sans-serif;color:var(--quieto)}#home .cr strong{font-size:17px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+#home .cb{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:8px}#home .cb i{height:14px;background:var(--piano);overflow:hidden;display:block}#home .cb i::after{content:"";display:block;height:100%;transform:scaleX(var(--v));animation:riempi .5s cubic-bezier(.2,.8,.2,1);background:var(--rosso)}#home .cb i:first-child::after{transform-origin:100% 0}#home .cb i:last-child::after{transform-origin:0 0}#home .cb.a i:last-child::after,#home .cb.b i:first-child::after{background:var(--testo)}
+#home .cl{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:4px 0 20px;animation:entra .25s both}#home .cl h4{font:600 15px/1.3 "Schibsted Grotesk",sans-serif;margin:0 0 8px;text-transform:none;letter-spacing:0;color:var(--testo)}#home .cl ul{list-style:none;margin:0;padding:0}#home .cl li{font-size:15.5px;line-height:1.3;padding:7px 0;border-top:1px solid var(--riga);overflow-wrap:break-word}#home .cl li span{display:block;color:var(--quieto);font-size:14px}
+#home .cn{font-size:14.5px;color:var(--quieto);margin-top:14px}
+@media(min-width:860px){#home .cf{max-width:760px;margin:0 auto}}
+#home .cf small{display:inline;margin-top:0}#home .cr b,#home .rg p b{white-space:nowrap}
