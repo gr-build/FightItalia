@@ -17,17 +17,22 @@ function cardNews(articolo) {
   return `
     <article class="news-card">
       <div class="news-meta">
-        <span class="news-fonte">${articolo.fonte}</span>
+        <span class="news-fonte">${esc(articolo.fonte)}</span>
         ${articolo.lingua === "en" ? `<span class="news-lingua" title="Traduzione in arrivo">EN</span>` : ""}
         <span class="news-tempo">${tempoFa(articolo.pubblicato)}</span>
       </div>
-      <h2 class="news-titolo">${articolo.titolo}</h2>
-      <p class="news-riassunto">${articolo.riassunto}</p>
-      <a class="news-link" href="${articolo.url}" target="_blank" rel="noopener noreferrer">
-        ${icon("link")} Leggi su ${articolo.fonte}
+      <h2 class="news-titolo">${esc(articolo.titolo)}</h2>
+      <p class="news-riassunto">${esc(articolo.riassunto)}</p>
+      <a class="news-link" href="${urlSicuro(articolo.url)}" target="_blank" rel="noopener noreferrer">
+        ${icon("link")} Leggi su ${esc(articolo.fonte)}
       </a>
     </article>`;
 }
+
+function esc(t) {
+  return String(t == null ? "" : t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+const urlSicuro = (u) => (/^https?:\/\//i.test(String(u)) ? esc(u) : "#");
 
 async function init() {
   const grid = document.getElementById("news-grid");

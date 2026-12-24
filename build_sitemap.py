@@ -49,6 +49,7 @@ PAGINE_STATICHE = [
     ("sfida.html", "daily", "0.8"),
     ("griglia.html", "daily", "0.8"),
     ("seguici.html", "monthly", "0.4"),
+    ("privacy.html", "yearly", "0.2"),
     ("chi-e.html", "daily", "0.7"),
     ("cognomle.html", "daily", "0.7"),
     ("top10.html", "daily", "0.8"),
