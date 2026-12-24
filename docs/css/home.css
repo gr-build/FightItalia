@@ -30,13 +30,13 @@
   src: url(../font/SchibstedGrotesk-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-/* Home "gli angoli": rosso contro blu, il colore dice sempre chi e' chi.
+/* Home: tutto nero, rosso unico colore, scritte bianche. Nel confronto rosso = primo atleta, bianco = secondo.
    Vale solo per la home (body.home-angoli). Testata e fondo pagina restano quelli di common.js. */
-body.home-angoli{--fondo:#141a2b;--testo:#f3f5fa;--piano:#1f2740;--quieto:#a9b3cb;--riga:#36405e;--rosso:#d3202e;--blu:#1539b8;--suR:#fff;--suB:#fff;--striscia:#fff;--suS:#141a2b;--testata:#141a2b;--barraB:#4d70f0;--rossoT:#ff7680;--bluT:#8fa9ff;
+body.home-angoli{--fondo:#000;--testo:#fff;--piano:#191919;--quieto:#b0b0b0;--riga:#333;--rosso:#d20a0a;--blu:#fff;--suR:#fff;--suB:#000;--striscia:#d20a0a;--suS:#fff;--testata:#000;--barraB:#fff;--rossoT:#ff4a43;--bluT:#fff;
 --bg:var(--fondo);--bg-elevated:var(--piano);--bg-elevated-2:var(--piano);--border:var(--riga);--border-soft:var(--riga);--text:var(--testo);--text-secondary:var(--quieto);--text-muted:var(--quieto);--accent:var(--rossoT);--accent-hover:var(--rossoT);--font-display:"Big Shoulders Display",sans-serif;--font-body:"Schibsted Grotesk",sans-serif;font-size:16px;line-height:1.5}
-[data-theme=light] body.home-angoli{--fondo:#fff;--testo:#141a2b;--piano:#eceff5;--quieto:#566079;--riga:#cfd5e2;--rossoT:#c01826;--bluT:#1539b8;--barraB:#1539b8}
+[data-theme=light] body.home-angoli{--fondo:#fff;--testo:#000;--piano:#f0f0f0;--quieto:#585858;--riga:#d0d0d0;--blu:#000;--suB:#fff;--barraB:#000;--rossoT:#c40909;--bluT:#000}
 /* testata sempre scura: il logo e' bianco */
-.home-angoli .site-header,[data-theme=light] .home-angoli .site-header{--testo:#f3f5fa;--quieto:#c3cbdf;--piano:#1f2740;--riga:#36405e;--rossoT:#ff7680;--text:#f3f5fa;--text-secondary:#c3cbdf;--text-muted:#c3cbdf;--bg-elevated:#1f2740;--border:#36405e;--accent:#ff7680;background:var(--testata);color:#f3f5fa;backdrop-filter:none;border:0}
+.home-angoli .site-header,[data-theme=light] .home-angoli .site-header{--testo:#fff;--quieto:#c4c4c4;--piano:#191919;--riga:#3a3a3a;--rossoT:#ff4a43;--text:#fff;--text-secondary:#c4c4c4;--text-muted:#c4c4c4;--bg-elevated:#191919;--border:#3a3a3a;--accent:#ff4a43;background:var(--testata);color:#fff;backdrop-filter:none;border:0}
 .home-angoli .site-header .nav-links a{font-family:var(--font-body);font-size:15.5px;font-weight:600;letter-spacing:0;text-transform:none;min-height:44px;display:flex;align-items:center}
 .home-angoli .site-header .brand{font-family:var(--font-body);font-size:18px;letter-spacing:0;text-transform:none}
 .home-angoli .site-footer{background:var(--piano);margin-top:64px;border:0;font-size:14.5px}
@@ -59,7 +59,7 @@ body.home-angoli{--fondo:#141a2b;--testo:#f3f5fa;--piano:#1f2740;--quieto:#a9b3c
 @keyframes giu{from{transform:translateY(-100%)}}
 @keyframes su{from{transform:translateY(100%)}}
 #home .cog{font-family:"Big Shoulders Display";font-weight:900;line-height:.82;white-space:nowrap;align-self:flex-start}
-#home .vai{min-height:52px;display:flex;align-items:center;justify-content:center;background:#fff;color:#141a2b;font-weight:700;font-size:17px;width:100%}
+#home .vai{min-height:52px;display:flex;align-items:center;justify-content:center;background:#fff;color:#000;font-weight:700;font-size:17px;width:100%}
 #home .vai:active{transform:scale(.98)}
 #home .r .cog{margin-top:auto;line-height:1}
 #home .b .cog{margin:4px 0 auto}
@@ -165,3 +165,8 @@ body.home-angoli{--fondo:#141a2b;--testo:#f3f5fa;--piano:#1f2740;--quieto:#a9b3c
 #home .fc:empty::before{content:"";width:98px;height:80px;background:var(--riga);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 98 80'%3E%3Cellipse cx='49' cy='27' rx='17' ry='22'/%3E%3Cpath d='M4 80c2-20 16-26 34-29h22c18 3 32 9 34 29z'/%3E%3C/svg%3E") bottom/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 98 80'%3E%3Cellipse cx='49' cy='27' rx='17' ry='22'/%3E%3Cpath d='M4 80c2-20 16-26 34-29h22c18 3 32 9 34 29z'/%3E%3C/svg%3E") bottom/contain no-repeat}
 @media(min-width:860px){#home #vai,#home .cerca{max-width:380px}#home .r .eroe{right:20px;bottom:120px}#home .b .eroe{left:60px;bottom:120px}}
 #home .ang.r,#home .lk a:first-child{color:var(--suR)}#home .ang.b,#home .lk a:last-child{color:var(--suB)}
+/* apertura sempre nera, con una luce dietro ai volti: i capelli scuri devono staccare */
+#home .ang.r{background:radial-gradient(circle at 63% 48%,#5a5a5a,#1a1a1a 48%,#000 76%) #000;color:#fff}
+#home .ang.b{background:radial-gradient(circle at 37% 48%,#5a5a5a,#1a1a1a 48%,#000 76%) #000;color:#fff}
+#home #vai{background:var(--rosso);color:#fff}
+#home .sf{border-right-color:var(--testo)}
