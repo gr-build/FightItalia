@@ -29,7 +29,7 @@ export async function carica() {
   const perSlug = new Map(roster.map((r) => [r.slug, r]));
   const atleta = (nome, link) => {
     const r = link ? perLink.get(link) : null;
-    return { nome: pulito(nome), cognome: cognome(nome), slug: r?.slug, record: r?.record_mma || null, vinte: vittorie(r?.record_mma), altezza: r?.altezza_cm || null, allungo: r?.reach_cm || null, eta: r?.eta ? +r.eta : null };
+    return { nome: pulito(nome), cognome: cognome(nome), slug: r?.slug, foto: r?.foto_espn || null, record: r?.record_mma || null, vinte: vittorie(r?.record_mma), altezza: r?.altezza_cm || null, allungo: r?.reach_cm || null, eta: r?.eta ? +r.eta : null };
   };
   const ora = Date.now();
   const futuri = eventi.filter((e) => e.stato === "programmato" && e.link)
@@ -39,7 +39,7 @@ export async function carica() {
   const card = (await j(`data/eventi/${slugDaLink(ev.link)}.json`)).map((m) => ({ prelim: /prelim/i.test(m.sezione), peso: peso(m.categoria), a: atleta(m.fighter1, m.fighter1_link), b: atleta(m.fighter2, m.fighter2_link) }));
   const divisioni = classifiche.divisioni.filter((d) => d.categoria).map((d) => {
     const k = (d.tipo === "donne" ? "Women's " : "") + d.categoria, [nome, kg] = PESI[k] || [k, 0];
-    const conRecord = (x) => ({ nome: x.nome, slug: x.slug, record: perSlug.get(x.slug)?.record_mma || "" });
+    const conRecord = (x) => ({ nome: x.nome, slug: x.slug, record: perSlug.get(x.slug)?.record_mma || "", foto: perSlug.get(x.slug)?.foto_espn || null });
     return { nome, kg, donne: d.tipo === "donne", campione: d.campione && conRecord(d.campione), top: d.classifica.filter((x) => x.slug !== d.campione?.slug).slice(0, 5).map(conRecord) };
   });
   const passato = eventi.filter((e) => e.stato === "passato" && e.link).sort((a, b) => new Date(b.data) - new Date(a.data))[0];
@@ -65,6 +65,8 @@ export function conto(el, t) {
 // Porta una parola alla larghezza piena del suo contenitore.
 export function adatta(el, max = 400) {
   const f = () => { el.style.fontSize = "100px"; const w = el.scrollWidth, s = getComputedStyle(el.parentElement), W = el.parentElement.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight); el.style.fontSize = Math.min(max, (100 * W) / w) + "px"; };
-  f(); addEventListener("resize", f);
+  f();
 }
+// Ritratto scontornato ESPN: se manca o non si carica, resta solo il nome.
+export const ritratto = (x, classe = "", subito = false) => /^https:\/\//.test(x?.foto || "") ? `<img class="${classe}" src="${esc(x.foto)}" alt="" width="600" height="436"${subito ? "" : ' loading="lazy"'} onerror="this.remove()">` : "";
 export const sicuro = (u) => /^https?:\/\//i.test(u || "") ? esc(u) : "#";
