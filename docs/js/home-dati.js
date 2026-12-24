@@ -1,5 +1,5 @@
-// Dati comuni alle due anteprime della home. Legge gli stessi file del sito.
-const j = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
+// Dati della home: prossimo evento, card, classifiche, notizie. Legge i file gia' presenti in data/.
+import { fetchJSON as j, slugDaLink } from "./common.js?v=202610181710";
 export const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 export const PESI = {
   Flyweight: ["Pesi mosca", 57], Bantamweight: ["Pesi gallo", 61], Featherweight: ["Pesi piuma", 66], Lightweight: ["Pesi leggeri", 70],
@@ -18,14 +18,13 @@ function inizio(ev, chiave) {
   return v - offset(v - offset(v));
 }
 export const data = (t, o) => new Date(t).toLocaleString("it-IT", { timeZone: "Europe/Rome", ...o });
-export const slugLink = (l) => l ? l.replace(/\/$/, "").split("/").pop().toLowerCase() : null;
 const pulito = (n) => String(n || "").replace(/\s*\((c|ic)\)\s*/gi, "").trim();
 const cognome = (n) => pulito(n).split(" ").slice(1).join(" ") || pulito(n);
 const vittorie = (r) => { const m = /^(\d+)/.exec(r || ""); return m ? +m[1] : null; };
 
 export async function carica() {
-  const [{ slugDaLink }, eventi, roster, classifiche, news] = await Promise.all([
-    import("/js/common.js"), j("/data/eventi.json"), j("/data/roster.json"), j("/data/classifiche.json"), j("/data/news.json")]);
+  const [eventi, roster, classifiche, news] = await Promise.all([
+    j("data/eventi.json"), j("data/roster.json"), j("data/classifiche.json"), j("data/news.json")]);
   const perLink = new Map(roster.filter((r) => r.link).map((r) => [r.link, r]));
   const perSlug = new Map(roster.map((r) => [r.slug, r]));
   const atleta = (nome, link) => {
@@ -37,13 +36,20 @@ export async function carica() {
     .map((e) => { const s = ["early_prelims", "prelims", "main_card"].map((k) => inizio(e, k)).filter(Boolean); return { ...e, primo: s[0], main: s[s.length - 1], href: `evento.html?slug=${slugDaLink(e.link)}`, citta: String(e.luogo || "").split(",")[0].trim() }; })
     .filter((e) => e.primo && e.main + 3.5 * 36e5 > ora).sort((a, b) => a.primo - b.primo);
   const ev = futuri[0];
-  const card = (await j(`/data/eventi/${slugDaLink(ev.link)}.json`)).map((m) => ({ prelim: /prelim/i.test(m.sezione), peso: peso(m.categoria), a: atleta(m.fighter1, m.fighter1_link), b: atleta(m.fighter2, m.fighter2_link) }));
+  const card = (await j(`data/eventi/${slugDaLink(ev.link)}.json`)).map((m) => ({ prelim: /prelim/i.test(m.sezione), peso: peso(m.categoria), a: atleta(m.fighter1, m.fighter1_link), b: atleta(m.fighter2, m.fighter2_link) }));
   const divisioni = classifiche.divisioni.filter((d) => d.categoria).map((d) => {
     const k = (d.tipo === "donne" ? "Women's " : "") + d.categoria, [nome, kg] = PESI[k] || [k, 0];
     const conRecord = (x) => ({ nome: x.nome, slug: x.slug, record: perSlug.get(x.slug)?.record_mma || "" });
     return { nome, kg, donne: d.tipo === "donne", campione: d.campione && conRecord(d.campione), top: d.classifica.filter((x) => x.slug !== d.campione?.slug).slice(0, 5).map(conRecord) };
   });
-  return { ev, futuri, card, divisioni, news: news.articoli.slice(0, 4) };
+  const passato = eventi.filter((e) => e.stato === "passato" && e.link).sort((a, b) => new Date(b.data) - new Date(a.data))[0];
+  let ultimo = null;
+  if (passato) {
+    const m = (await j(`data/eventi/${slugDaLink(passato.link)}.json`).catch(() => []))[0], metodo = String(m?.metodo || "").trim();
+    const esito = metodo && !/draw|no contest/i.test(metodo) ? `${pulito(m.fighter1)} batte ${pulito(m.fighter2)}, ${metodo.replace(/\s*\(.*$/, "")}${m.round ? ` al round ${m.round}` : ""}` : "Guarda tutti i risultati";
+    ultimo = { nome: passato.evento, esito, href: `evento.html?slug=${slugDaLink(passato.link)}` };
+  }
+  return { ultimo, quanti: roster.length, ev, futuri, card, divisioni, news: news.articoli.slice(0, 4) };
 }
 
 // Righe del confronto: solo quelle con entrambi i valori.
@@ -60,10 +66,5 @@ export function conto(el, t) {
 export function adatta(el, max = 400) {
   const f = () => { el.style.fontSize = "100px"; const w = el.scrollWidth, s = getComputedStyle(el.parentElement), W = el.parentElement.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight); el.style.fontSize = Math.min(max, (100 * W) / w) + "px"; };
   f(); addEventListener("resize", f);
-}
-export function tema(btn) {
-  const h = document.documentElement, c = () => h.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  const metti = (t) => { h.dataset.theme = t; btn.textContent = t === "dark" ? "Tema chiaro" : "Tema scuro"; };
-  metti(c()); btn.onclick = () => { metti(c() === "dark" ? "light" : "dark"); try { localStorage.setItem("tema", h.dataset.theme); } catch {} };
 }
 export const sicuro = (u) => /^https?:\/\//i.test(u || "") ? esc(u) : "#";
