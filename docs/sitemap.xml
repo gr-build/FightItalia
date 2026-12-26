@@ -8,7 +8,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/eventi.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -512,7 +512,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/lottatore/azamat-murzakanov.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1208,7 +1208,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/lottatore/dominick-reyes.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3614,7 +3614,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/lottatore/rose-namajunas.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4879,6 +4879,12 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://mmaoggi.it/evento/ufc-fight-night-301.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://mmaoggi.it/evento/ufc-fight-night-302.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
@@ -5504,7 +5510,7 @@
   </url>
   <url>
     <loc>https://mmaoggi.it/evento/ufc-fight-night-rodr-guez-vs-garcia.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
