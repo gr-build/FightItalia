@@ -20,6 +20,7 @@ Uso: python build_espn.py            (dopo build_data.py)
      python build_espn.py "Nome"     (solo quel lottatore, per prova)
 """
 
+import allinea_record
 import json
 import re
 import sys
@@ -431,3 +432,4 @@ if __name__ == "__main__":
     if len(sys.argv) == 1:
         completa_card()
         foto_roster()
+        allinea_record.allinea()  # le schede ESPN appena aggiornate possono avere incontri nuovi

@@ -1,57 +1,12 @@
-import { fetchJSON, renderChrome, icon, slugDaLink, classeRisultato, impostaMetaPagina, fotoDi, classeFoto, traccia } from "./common.js?v=202610181710";
+// Pagina di un evento: orari in Italia, card con confronto, risultati.
+// Stile in css/home.css (comune alla home) e css/evento.css.
+import { fetchJSON, renderChrome, slugDaLink, impostaMetaPagina, traccia } from "./common.js?v=202701011617";
+import { esc, peso, data, inizio, pulito, chiaveNome, cercaAtleta, confronto, conto, ritratto } from "./home-dati.js?v=202701011617";
+import { storico, aggiornaRecord, monta } from "./come-finisce.js?v=202701011617";
 
-renderChrome(null);
-
-const MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
-
-function dataEstesa(dataStr) {
-  const d = new Date(dataStr);
-  if (isNaN(d)) return dataStr || "";
-  return `${d.getDate()} ${MESI[d.getMonth()]} ${d.getFullYear()}`;
-}
-
-const ETICHETTE_ORARI = { early_prelims: "Early Prelims", prelims: "Prelims", main_card: "Main Card" };
-
-const CLASSE_FASE = { early_prelims: "early", prelims: "prelims", main_card: "main" };
-
-function rigaOrario(chiave, etichetta, o, citta) {
-  if (!o) return "";
-  // giorno_it (es. "Dom") arriva dai dati nuovi; sui vecchi non ancora
-  // rigenerati resta il vecchio "(giorno dopo)" come rete di sicurezza.
-  const giorno = o.giorno_dopo ? `<span class="fase-giorno-dopo">${o.giorno_it || "giorno dopo"}</span>` : "";
-  return `
-    <div class="orario-fase ${CLASSE_FASE[chiave]}" data-fase="${CLASSE_FASE[chiave]}" role="button" tabindex="0" title="Mostra solo ${etichetta}">
-      <div class="fase-label"><span class="fase-dot"></span>${etichetta}</div>
-      <div class="fase-orari">
-        <div class="fase-italia">${o.italia} ${giorno}</div>
-        <div class="fase-sede">${o.locale}${citta ? ` a ${citta}` : " ora sede"}</div>
-      </div>
-    </div>`;
-}
-
-function blocoOrari(orari, citta) {
-  if (!orari) return "";
-  const righe = Object.entries(ETICHETTE_ORARI)
-    .map(([chiave, etichetta]) => rigaOrario(chiave, etichetta, orari[chiave], citta))
-    .join("");
-  if (!righe) return "";
-  return `
-    <div style="margin-top:24px; max-width:440px;">
-      <div class="section-title" style="margin-top:0;">Orario di inizio${orari.indicativo ? " (indicativo)" : ""}</div>
-      <div class="orari-card">${righe}</div>
-      <p style="margin-top:10px; font-size:11.5px; color:var(--text-muted);">
-        ${orari.indicativo
-          ? `Orario indicativo: è l'orario tipico UFC per questa sede, quello ufficiale non è ancora pubblicato. Fuso sede: ${orari.fuso_sede}.`
-          : `Fuso sede: ${orari.fuso_sede}. Orario Italia calcolato automaticamente (cambio ora legale incluso). Fonte: ${orari.fonte || "orari tipici"}.`}
-      </p>
-    </div>`;
-}
-
-function tagTipo(tipo) {
-  if (tipo === "Numerato") return `<span class="tag numerato">Numerato</span>`;
-  if (tipo === "Fight Night") return `<span class="tag fight-night">Fight Night</span>`;
-  return "";
-}
+renderChrome("eventi");
+const $ = (s, r = document) => r.querySelector(s);
+const ORA = 36e5;
 
 async function riassuntoWikipedia(link) {
   // Non abbiamo scaricato il testo di tutti gli 806 eventi in fase di
@@ -88,43 +43,6 @@ async function traduciInItaliano(testo) {
   }
 }
 
-// Il testo del metodo per una decision finisce sempre con le tre schede dei
-// giudici tra parentesi, es. "Decision (unanimous) (29–28, 29–28, 29–27)":
-// ogni coppia e' il punteggio di un giudice, primo numero al fighter1 (il
-// vincitore, tranne pareggi/no contest — vedi vinceA in rigaIncontro).
-function schedeGiudici(metodo) {
-  const m = (metodo || "").match(/\(([\d]+[–-][\d]+(?:,\s*[\d]+[–-][\d]+)*)\)\s*$/);
-  if (!m) return null;
-  return m[1].split(",").map((s, i) => `G${i + 1} ${s.trim()}`).join(" · ");
-}
-
-// Al posto di "Confronta" su un evento gia' disputato: il tale of the tape
-// (eta', record, fisico) non serve piu', ma un'etichetta "Fight" resta,
-// con le schede dei giudici quando l'incontro e' andato a decision (unico
-// dato di dettaglio che oggi non e' gia' altrove sulla card) — su
-// richiesta di Giovanni.
-function badgeFight(b) {
-  const schede = schedeGiudici(b?.metodo);
-  return `<span class="bout-fight-pill"><span class="bout-fight-tag">Fight</span>${schede ? `<span class="bout-fight-score">${schede}</span>` : ""}</span>`;
-}
-
-// "Confronta ->" verso il Tale of the Tape: solo se ENTRAMBI i lottatori
-// hanno una scheda (molti esordienti non hanno una pagina Wikipedia). La
-// riga ha comunque sempre la stessa struttura: dove il link non c'e' resta
-// una nota discreta, cosi' la card non alterna righe piene e righe vuote.
-// Il confronto pre-fight (fisico, record) resta solo sugli eventi futuri.
-function azioneConfronto(rigaA, rigaB, b, contestoEvento) {
-  if (contestoEvento?.passato) return badgeFight(b);
-  if (!(rigaA?.slug && rigaB?.slug)) {
-    return `<span class="bout-confronto-na">Confronto non disponibile</span>`;
-  }
-  return `<a href="confronto.html?a=${rigaA.slug}&b=${rigaB.slug}" class="bout-confronto-link">Confronta →</a>`;
-}
-
-function iniziali(nome) {
-  return (nome || "?").split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]).join("").toUpperCase();
-}
-
 // Chiave tipo|categoria|nome per l'indice delle classifiche: "Women's X" /
 // "Women's X" (apostrofo tipografico incluso) e' "donne", il resto "uomini" —
 // stesse categorie (senza il prefisso) usate in classifiche.json.
@@ -132,7 +50,7 @@ function chiaveClassifica(categoriaBout, nome) {
   const c = (categoriaBout || "").trim();
   const donne = /^women[''’]?s\s+/i.test(c);
   const cat = c.replace(/^women[''’]?s\s+/i, "").toLowerCase();
-  return `${donne ? "donne" : "uomini"}|${cat}|${normalizzaNome(nome)}`;
+  return `${donne ? "donne" : "uomini"}|${cat}|${chiaveNome(nome)}`;
 }
 
 function indiceClassifiche(classifiche) {
@@ -140,59 +58,10 @@ function indiceClassifiche(classifiche) {
   for (const div of classifiche?.divisioni || []) {
     if (!div.categoria) continue; // pound-for-pound: non e' una categoria di peso
     const cat = div.categoria.toLowerCase();
-    if (div.campione) idx.set(`${div.tipo}|${cat}|${normalizzaNome(div.campione.nome)}`, "C");
-    for (const x of div.classifica || []) idx.set(`${div.tipo}|${cat}|${normalizzaNome(x.nome)}`, x.pos);
+    if (div.campione) idx.set(`${div.tipo}|${cat}|${chiaveNome(div.campione.nome)}`, "C");
+    for (const x of div.classifica || []) idx.set(`${div.tipo}|${cat}|${chiaveNome(x.nome)}`, x.pos);
   }
   return idx;
-}
-
-// Su richiesta di Giovanni, dopo un errore vero (un lottatore dato "non in
-// classifica" mentre era gia' #12): il numero vero o "Non in classifica"
-// sempre visibile, mai un'affermazione implicita non controllata.
-function badgeRanking(categoriaBout, nome, idxClassifiche) {
-  if (!nome || !idxClassifiche) return "";
-  const pos = idxClassifiche.get(chiaveClassifica(categoriaBout, nome));
-  if (pos === "C") return `<span class="bout-ranking campione">Campione</span>`;
-  if (pos) return `<span class="bout-ranking">#${pos}</span>`;
-  return `<span class="bout-ranking non-ranked">Non in classifica</span>`;
-}
-
-// Un lato dell'incontro: foto (o iniziali), nome, record ed eta'. Stessi
-// campi per tutti, con "—" dove il dato manca.
-function latoIncontro(nome, riga, slugLink, lato, vincitore, categoriaBout, idxClassifiche) {
-  const slug = riga?.slug || slugLink;
-  const nomeHtml = nome ? (slug ? `<a href="lottatore.html?slug=${slug}">${nome}</a>` : nome) : "—";
-  const vuoto = `<span class="bout-avatar bout-avatar-vuoto" aria-hidden="true">${iniziali(nome)}</span>`;
-  // Se la foto Wikimedia non carica, al suo posto le iniziali come per
-  // chi la foto non ce l'ha.
-  const urlFoto = fotoDi(riga);
-  const avatar = urlFoto
-    ? `<img class="bout-avatar${classeFoto(urlFoto)}" src="${urlFoto}" alt="" loading="lazy" onerror="this.outerHTML=this.dataset.vuoto" data-vuoto='${vuoto}'>`
-    : vuoto;
-  const meta = `<div class="bout-meta">${riga?.record_mma || "—"}</div><div class="bout-meta k">${riga?.eta ? `${riga.eta} anni` : "—"}</div>`;
-  return `
-    <div class="bout-lato ${lato}${vincitore ? " vincitore" : ""}">
-      ${avatar}
-      <div class="bout-lato-testo">
-        <div class="bout-nome">${nomeHtml}${vincitore ? ` <span class="bout-w">W</span>` : ""}</div>
-        ${badgeRanking(categoriaBout, nome, idxClassifiche)}
-        ${meta}
-      </div>
-    </div>`;
-}
-
-// Molti esordienti e prelim non hanno una pagina Wikipedia: nella card
-// arrivano senza link, ma il roster li ha comunque (con record, senza slug).
-// Il fallback per nome serve a mostrare almeno record ed eta' affiancati.
-const normalizzaNome = (n) => (n || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-
-function trovaLottatore(slug, nome, roster) {
-  if (slug) {
-    const perSlug = roster.find((r) => r.slug === slug);
-    if (perSlug) return perSlug;
-  }
-  const n = normalizzaNome(nome);
-  return n ? roster.find((r) => normalizzaNome(r.nome) === n) || null : null;
 }
 
 // Schede degli incontri gia' disputati (docs/incontro/): data/incontri.json
@@ -209,97 +78,24 @@ function nomePulito(n) {
   return String(n || "").replace(/\s*\((?:c|ic)\)\s*$/, "").trim();
 }
 
-function linkSchedaIncontro(b) {
+function schedaIncontro(b) {
   const s = `${SLUG_EVENTO}-${slugTesto(nomePulito(b.fighter1))}-vs-${slugTesto(nomePulito(b.fighter2))}`;
-  return SCHEDE_INCONTRI.has(s) ? `<a href="incontro/${s}.html" class="bout-scheda-btn">Scheda incontro <span aria-hidden="true">→</span></a>` : "";
+  return SCHEDE_INCONTRI.has(s) ? `incontro/${s}.html` : null;
 }
 
-// Piede della riga per un incontro disputato che ha la sua scheda: il
-// risultato (con i cartellini sotto, piu' piccoli) a sinistra e un bottone
-// ben visibile per la scheda; su telefono il bottone va a tutta larghezza.
-function piedeConScheda(b, linkScheda) {
-  const schede = schedeGiudici(b.metodo);
-  const metodo = String(b.metodo || "").replace(/\s*\(\d+[–-]\d+(?:,\s*\d+[–-]\d+)*\)\s*$/, "");
-  const dettagli = [b.round ? `R${b.round}` : "", b.tempo || ""].filter(Boolean).join(" · ");
-  return `<div class="bout-foot bout-foot-scheda">
-    <div class="bout-esito-box">
-      <span class="bout-esito">${metodo}${dettagli ? ` · ${dettagli}` : ""}</span>
-      ${schede ? `<span class="bout-fight-score">${schede}</span>` : ""}
-    </div>
-    ${linkScheda}
-  </div>`;
-}
-
-function rigaIncontro(b, roster, posizione = "", contestoEvento, idxClassifiche) {
-  const haRisultato = b.metodo && b.metodo.trim();
-  // Nelle tabelle risultati di Wikipedia il vincitore e' sempre a sinistra,
-  // tranne pareggi e no contest.
-  const vinceA = haRisultato && !/draw|no contest|pareggio/i.test(b.metodo);
-  const slugA = b.fighter1_link ? slugDaLink(b.fighter1_link) : null;
-  const slugB = b.fighter2_link ? slugDaLink(b.fighter2_link) : null;
-  const rigaA = trovaLottatore(slugA, b.fighter1, roster);
-  const rigaB = trovaLottatore(slugB, b.fighter2, roster);
-  const esito = haRisultato
-    ? `<span class="bout-esito">${[b.metodo, b.round ? `R${b.round}` : "", b.tempo].filter(Boolean).join(" · ")}</span>`
-    : b.inCorso
-      ? `<span class="bout-esito in-corso"><span class="bout-live-dot" aria-hidden="true"></span>In corso</span>`
-      : `<span class="bout-esito da-disputare">Da disputare</span>`;
-  return `
-    <div class="bout-row">
-      <div class="bout-head">
-        <span class="bout-cat">${b.categoria || ""}</span>
-        ${posizione ? `<span class="bout-posizione">${posizione}</span>` : ""}
-      </div>
-      <div class="bout-grid">
-        ${latoIncontro(b.fighter1, rigaA, slugA, "a", vinceA, b.categoria, idxClassifiche)}
-        <span class="bout-vs">vs</span>
-        ${latoIncontro(b.fighter2, rigaB, slugB, "b", false, b.categoria, idxClassifiche)}
-      </div>
-      ${linkSchedaIncontro(b) && haRisultato ? piedeConScheda(b, linkSchedaIncontro(b)) : `<div class="bout-foot">${esito}${azioneConfronto(rigaA, rigaB, b, contestoEvento)}</div>`}
-    </div>`;
-}
-
-// Wikipedia elenca la main card dal main event in giu': il primo bout e'
-// il main event, il secondo il co-main — lo stesso ordine della serata.
-function sezioneCard(titolo, incontri, roster, conPosizioni = false, contestoEvento, idxClassifiche, fase = "") {
-  if (!incontri.length) return "";
-  return `
-    <div class="fase-sezione" data-fase="${fase}">
-      <div class="event-group-title">${titolo}</div>
-      <div class="bout-list">${incontri.map((b, i) => rigaIncontro(b, roster, conPosizioni ? ["Main event", "Co-main event"][i] || "" : "", contestoEvento, idxClassifiche)).join("")}</div>
-    </div>`;
-}
-
-// Barra sotto gli orari: un tocco mostra solo main card / prelims / early
-// prelims, un secondo tocco sullo stesso bottone torna a tutta la card.
-// Compare solo se la card ha almeno due sezioni.
-function barraFasi(fasi) {
-  if (fasi.length < 2) return "";
-  const bottoni = fasi
-    .map(([chiave, etichetta]) => `<button type="button" class="fase-btn" data-fase="${chiave}" aria-pressed="false">${etichetta}</button>`)
-    .join("");
-  return `<div class="fase-filtro" role="group" aria-label="Mostra una parte della card">${bottoni}</div>`;
-}
-
-function attivaFiltroFasi(radice) {
-  const bottoni = [...radice.querySelectorAll(".fase-btn")];
-  if (!bottoni.length) return;
-  const mostra = (fase) => {
-    radice.querySelectorAll(".fase-sezione").forEach((el) => { el.hidden = fase !== "tutte" && el.dataset.fase !== fase; });
-    bottoni.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.fase === fase)));
-    document.querySelectorAll(".orario-fase").forEach((r) => r.classList.toggle("scelta", fase !== "tutte" && r.dataset.fase === fase));
-  };
-  bottoni.forEach((b) => b.addEventListener("click", () => mostra(b.getAttribute("aria-pressed") === "true" ? "tutte" : b.dataset.fase)));
-  // toccare un orario equivale a scegliere quella parte della card
-  document.querySelectorAll(".orario-fase[data-fase]").forEach((r) => {
-    const vai = () => {
-      if (!bottoni.some((b) => b.dataset.fase === r.dataset.fase)) return;
-      mostra(r.classList.contains("scelta") ? "tutte" : r.dataset.fase);
-      radice.scrollIntoView({ behavior: "smooth", block: "start" });
-    };
-    r.addEventListener("click", vai);
-    r.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); vai(); } });
-  });
+// ---- esiti in italiano. Un dettaglio che non so tradurre non si mostra.
+const METODI = [["technical submission", "Sottomissione tecnica"], ["verbal submission", "Resa verbale"], ["submission", "Sottomissione"], ["technical decision", "Decisione tecnica"], ["decision", "Decisione"], ["disqualification", "Squalifica"], ["dq", "Squalifica"], ["tko", "TKO"], ["ko", "KO"], ["draw", "Pareggio"], ["no contest", "No contest"], ["finish", "Prima del limite"], ["pareggio", "Nessun vincitore"]];
+const DETTAGLI = { unanimous: "unanime", split: "non unanime", majority: "a maggioranza", punches: "pugni", punch: "pugno", elbows: "gomitate", elbow: "gomitata", knee: "ginocchiata", knees: "ginocchiate", "flying knee": "ginocchiata volante", kick: "calcio", "head kick": "calcio alla testa", "body kick": "calcio al corpo", "leg kicks": "calci alle gambe", "spinning back kick": "calcio girato", "spinning wheel kick": "calcio girato", "spinning back elbow": "gomitata girata", "knee to the body": "ginocchiata al corpo", strikes: "colpi", slam: "proiezione", cut: "taglio", retirement: "ritiro", "doctor stoppage": "stop del medico", "corner stoppage": "stop dell'angolo", "knee injury": "infortunio al ginocchio", "leg injury": "infortunio alla gamba", "submission to punches": "resa ai pugni", "submission to strikes": "resa ai colpi", "rear-naked choke": "strangolamento da dietro", "guillotine choke": "ghigliottina", "triangle choke": "triangolo", "arm-triangle choke": "triangolo di braccia", "anaconda choke": "anaconda", "d'arce choke": "D'Arce", "brabo choke": "D'Arce", "ninja choke": "ninja choke", armbar: "leva al braccio", "triangle armbar": "leva al braccio dal triangolo", armlock: "leva al braccio", kimura: "kimura", americana: "americana", kneebar: "leva al ginocchio", "heel hook": "heel hook", overturned: "verdetto annullato", "accidental eye poke": "dito nell'occhio involontario" };
+const CARTELLINI = /\s*\((\d+[–-]\d+(?:,\s*\d+[–-]\d+)*)\)\s*$/;
+const senzaVincitore = (m) => /draw|no contest|pareggio/i.test(m);
+function esito(b) {
+  const grezzo = String(b.metodo || "").trim(), m = grezzo.replace(CARTELLINI, ""), basso = m.toLowerCase();
+  const nome = METODI.find(([en]) => basso.startsWith(en))?.[1] || m.replace(/\s*\(.*$/, "");
+  const parti = (/\(([^)]*)\)/.exec(basso)?.[1] || "").replace(/’/g, "'").split(" and ").map((x) => DETTAGLI[x.trim()]);
+  const come = parti.every(Boolean) ? (/^Decisione|^Pareggio/.test(nome) ? ` ${parti[0]}` : ` (${parti.join(" e ")})`) : "";
+  const aiPunti = /^(Decisione|Pareggio)/.test(nome);
+  const quando = aiPunti || !b.round ? "" : `, round ${b.round}${b.tempo ? `, ${b.tempo}` : ""}`;
+  return { testo: nome + come + quando, cartellini: CARTELLINI.exec(grezzo)?.[1].replace(/,\s*/g, ", ") || "" };
 }
 
 // Se i dati del sito non hanno ancora il risultato (l'aggiornamento
@@ -308,7 +104,6 @@ function attivaFiltroFasi(radice) {
 // tardi con l'aggiornamento dei dati; qui si distingue solo ai punti / prima
 // del limite. Se ESPN non risponde la pagina resta com'e'.
 const ESPN_SCOREBOARD_EVENTO = "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard";
-const chiaveNome = (n) => (n || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]/g, "");
 
 async function conRisultatiEspn(card, ev) {
   if (!card.some((b) => !(b.metodo || "").trim())) return card;
@@ -356,129 +151,150 @@ async function conRisultatiEspn(card, ev) {
   }
 }
 
-async function caricaCard(link) {
-  const slug = slugDaLink(link);
-  try {
-    return await fetchJSON(`data/eventi/${slug}.json`);
-  } catch {
-    return [];
-  }
+
+const minuscolo = (s) => String(s || "").toLowerCase();
+const FASI = [["main", "main_card", "Main card"], ["prelims", "prelims", "Preliminari"], ["early", "early_prelims", "Early prelims"]];
+// "Main" vale per ogni etichetta che non sia preliminary/early: dal 2026 Wikipedia
+// scrive anche "Fight card (Paramount+)".
+const faseDi = (b) => { const s = minuscolo(b.sezione); return s.startsWith("early") ? "early" : s.startsWith("preliminary") ? "prelims" : "main"; };
+
+function titolo(nome) {
+  const [, prima, dopo] = /^([^:]+):\s*(.+)$/.exec(nome) || [];
+  return dopo ? `<h1 class="notranslate" translate="no"><span>${esc(prima)}<i>: </i></span>${esc(dopo)}</h1>` : `<h1 class="notranslate" translate="no">${esc(nome)}</h1>`;
 }
 
 async function init() {
-  const params = new URLSearchParams(location.search);
-  const slug = params.get("slug") || document.body.dataset.slug;
-  const out = document.getElementById("scheda-evento");
-
-  if (!slug) {
-    out.innerHTML = `<div class="empty-state">Evento non specificato. <a href="eventi.html">Torna al calendario</a>.</div>`;
-    return;
-  }
-
+  const slug = new URLSearchParams(location.search).get("slug") || document.body.dataset.slug;
+  const out = $("#scheda-evento");
+  const avviso = (t) => { out.innerHTML = `<div class="eh"><h1>${t}</h1></div><a class="piu" href="eventi.html">Torna al calendario</a>`; };
+  if (!slug) return avviso("Quale evento cerchi?");
   const eventi = await fetchJSON("data/eventi.json");
   const ev = eventi.find((e) => slugDaLink(e.link) === slug);
-
-  if (!ev) {
-    out.innerHTML = `<div class="empty-state">Evento non trovato. <a href="eventi.html">Torna al calendario</a>.</div>`;
-    return;
-  }
+  if (!ev) return avviso("Evento non trovato");
 
   traccia("Scheda evento", { evento: slug });
-  const luogo = [ev.sede, ev.luogo].filter(Boolean).join(", ");
-  const citta = (ev.luogo || "").split(",")[0].trim() || null;
-  const dataParsata = new Date(ev.data);
+  const luogo = [ev.sede, ev.luogo].filter(Boolean).join(", ").replace(/\s+,/g, ",").replace(/U\.S\.$/, "USA");
+  const citta = (ev.luogo || "").split(",")[0].trim();
+  const giorno = new Date(ev.data), conGiorno = !isNaN(giorno) && /,/.test(ev.data);
   impostaMetaPagina({
     titolo: `${ev.evento} — MMA Oggi`,
     canonical: `https://mmaoggi.it/evento/${slug}.html`,
     descrizione: `${ev.evento}${luogo ? ` — ${luogo}` : ""}. Data, card completa e risultati su MMA Oggi.`,
     jsonLd: {
-      "@context": "https://schema.org",
-      "@type": "SportsEvent",
-      name: ev.evento,
-      startDate: isNaN(dataParsata) ? undefined : dataParsata.toISOString().slice(0, 10),
+      "@context": "https://schema.org", "@type": "SportsEvent", name: ev.evento,
+      startDate: conGiorno ? `${giorno.getFullYear()}-${String(giorno.getMonth() + 1).padStart(2, "0")}-${String(giorno.getDate()).padStart(2, "0")}` : undefined,
       location: luogo ? { "@type": "Place", name: luogo } : undefined,
-      url: `https://mmaoggi.it/evento.html?slug=${slug}`,
-      sport: "Mixed Martial Arts",
+      url: `https://mmaoggi.it/evento/${slug}.html`, sport: "Mixed Martial Arts",
     },
   });
 
-  out.innerHTML = `
-    <section class="hero" style="padding:44px 0 24px; border-bottom:none;">
-      <h1 class="notranslate" translate="no" style="font-size:clamp(26px,4vw,40px);">${ev.evento}</h1>
-      <div style="margin-top:10px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-        ${tagTipo(ev.tipo)}
-        <span style="color:var(--text-secondary); font-size:14px;">${dataEstesa(ev.data)}</span>
-      </div>
-      ${luogo ? `<p style="margin-top:14px; color:var(--text-secondary); display:flex; align-items:center; gap:6px;">${icon("pin")} ${luogo}</p>` : ""}
-      ${ev.spettatori ? `<p style="margin-top:6px; color:var(--text-muted); font-size:13px;">Spettatori: ${ev.spettatori}</p>` : ""}
-      ${blocoOrari(ev.orari, citta)}
-    </section>
+  const [base, roster, extra, classifiche, schede] = await Promise.all([
+    fetchJSON(`data/eventi/${slug}.json`).catch(() => []), fetchJSON("data/roster.json").catch(() => []),
+    fetchJSON("data/extra-lottatori.json").catch(() => []), fetchJSON("data/classifiche.json").catch(() => null),
+    fetchJSON("data/incontri.json").catch(() => []),
+  ]);
+  SLUG_EVENTO = slug; SCHEDE_INCONTRI = new Set(schede);
+  const idx = indiceClassifiche(classifiche), atleta = cercaAtleta([...roster, ...extra]), nelRoster = new Set(roster.map((r) => r.slug));
+  const pagina = (x) => nelRoster.has(x.slug) ? `lottatore/${x.slug}.html` : `lottatore.html?slug=${x.slug}`;
+  const passato = ev.stato === "passato";
+  const orari = FASI.map(([fase, chiave]) => [fase, inizio(ev, chiave), ev.orari?.[chiave]]).filter((x) => x[1]);
+  const primo = orari.length ? Math.min(...orari.map((x) => x[1])) : null, ultimo = orari.length ? Math.max(...orari.map((x) => x[1])) : null;
+  const inDiretta = () => !passato && primo && Date.now() > primo - ORA / 6 && Date.now() < ultimo + 5 * ORA;
 
-    <div id="card-evento" style="max-width:720px;"><div class="empty-state">Carico la card...</div></div>
-    <div id="riassunto" style="max-width:640px; margin-bottom:50px;"></div>
-  `;
+  // un incontro = riga dei dati + i due atleti; gli oggetti restano gli stessi tra un aggiornamento e l'altro
+  const noti = new Map();
+  const prendi = (nome, link) => { const k = chiaveNome(nome); if (!noti.has(k)) noti.set(k, atleta(nome, link)); return noti.get(k); };
+  const prepara = (card) => card.map((b) => ({ b, chiave: [chiaveNome(b.fighter1), chiaveNome(b.fighter2)].sort().join("|"), fase: faseDi(b), peso: peso(b.categoria).replace("Catchweight", "Peso concordato"), a: prendi(b.fighter1, b.fighter1_link), z: prendi(b.fighter2, b.fighter2_link) }));
+  let card = prepara(await conRisultatiEspn(base, ev)), aperto = null;
+  const main = () => card[0];
+  const finito = (m) => Boolean((m.b.metodo || "").trim());
 
-  const cardBox = document.getElementById("card-evento");
-  // extra-lottatori.json copre chi compare in una card evento ma non nel
-  // roster UFC attuale (undercard di eventi passati, o un nome uscito dal
-  // roster su Wikipedia pur avendo appena combattuto) — senza, per loro non
-  // comparirebbe mai il link "Confronta" (vedi commento su azioneConfronto).
-  const [cardBase, roster, extra, classifiche] = ev.link
-    ? await Promise.all([
-        caricaCard(ev.link),
-        fetchJSON("data/roster.json").catch(() => []),
-        fetchJSON("data/extra-lottatori.json").catch(() => []),
-        fetchJSON("data/classifiche.json").catch(() => null),
-      ])
-    : [[], [], [], null];
-  const card = await conRisultatiEspn(cardBase, ev);
-  SLUG_EVENTO = slug;
-  SCHEDE_INCONTRI = new Set(await fetchJSON("data/incontri.json").catch(() => []));
-  const idxClassifiche = indiceClassifiche(classifiche);
-  const rosterCompleto = [...roster, ...extra];
+  const testa = () => {
+    const quando = passato || !primo
+      ? (conGiorno ? giorno.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : ev.data || "")
+      : `${data(primo, { weekday: "long", day: "numeric", month: "long" })}, dalle ${data(primo, { hour: "2-digit", minute: "2-digit" })}`;
+    const pubblico = /^\d/.test(ev.spettatori || "") ? `<br>${esc(ev.spettatori.replace(/,/g, "."))} spettatori` : "";
+    return `<header class="eh">${titolo(ev.evento)}<p><strong>${esc(quando)}</strong>${luogo ? `<br>${esc(luogo)}` : ""}${pubblico}</p></header>`;
+  };
+  const apertura = () => {
+    const m = main(); if (!m) return "";
+    const fa = ritratto(m.a, "", true), fb = ritratto(m.z, "", true), volti = fa || fb ? `<div class="vl${finito(m) && !senzaVincitore(m.b.metodo) ? " vinto" : ""}"><span>${fa}</span><span>${fb}</span></div>` : "";
+    if (finito(m)) {
+      const e = esito(m.b), pari = senzaVincitore(m.b.metodo);
+      return `${volti}<div class="es"><p class="d">${esc(m.a.nome)} <em>${pari ? "e" : "batte"}</em> ${esc(m.z.nome)}</p><p>${esc(e.testo)}</p></div>`;
+    }
+    if (passato) return volti;
+    const corre = inDiretta();
+    return `${volti}${corre ? `<div class="cd dir">In diretta adesso</div>` : primo && primo > Date.now() ? `<div class="conto cd" role="timer" aria-label="Tempo all'inizio"><span><b></b>giorni</span><span><b></b>ore</span><span><b></b>min</span><span><b></b>sec</span></div>` : ""}`;
+  };
+  const tempi = () => {
+    const quante = (f) => card.filter((m) => m.fase === f).length, n = (k) => `${k} ${k === 1 ? "incontro" : "incontri"}`;
+    const voci = FASI.filter(([f]) => quante(f)).map(([f, , nome]) => ({ f, nome, o: passato ? null : orari.find((x) => x[0] === f) })).sort((x, y) => (x.o?.[1] || 0) - (y.o?.[1] || 0));
+    if (!voci.length || (voci.length < 2 && !voci[0].o)) return "";
+    return `<div class="tp${voci[0].o ? "" : " corto"}">${voci.map((v) => `<button data-vai="${v.f}">${v.o ? `<b>${data(v.o[1], { hour: "2-digit", minute: "2-digit" })}</b>` : ""}<span><strong>${v.nome}</strong><small>${v.o ? `${data(v.o[1], { weekday: "long" })}, ` : ""}${n(quante(v.f))}</small></span></button>`).join("")}</div>${!passato && orari.length ? `<p class="cn">Orari italiani${ev.orari.indicativo ? ", ancora indicativi" : ""}. ${citta && orari[0][2].locale ? `A ${esc(citta)} la main card parte alle ${esc((orari.find((x) => x[0] === "main") || orari[0])[2].locale)}.` : ""}</p>` : ""}`;
+  };
+  const bilancio = () => {
+    if (card.length < 4 || !card.every(finito)) return "";
+    const c = (re) => card.filter((m) => re.test(m.b.metodo.trim())).length, ko = c(/^t?ko/i), sub = c(/^(technical |verbal )?submission/i), dec = c(/^(technical )?decision/i);
+    const voci = [[ko, "KO o TKO"], [sub, sub === 1 ? "sottomissione" : "sottomissioni"], [dec, dec === 1 ? "decisione" : "decisioni"], [card.length - ko - sub - dec, "altro"]].filter((x) => x[0]);
+    return `<section><h2>Com'è andata</h2><div class="bl">${voci.map(([n, t]) => `<p><b>${n}</b>${t}</p>`).join("")}</div></section>`;
+  };
 
-  if (card.length) {
-    // Dagli eventi trasmessi su Paramount+ (nuovo partner UFC) in poi,
-    // Wikipedia etichetta la sezione principale della card "Fight card
-    // (Paramount+)" invece di "Main card" — senza un fallback qui quei
-    // bout (compresi i main event) sparivano del tutto dalla pagina,
-    // perche' non iniziano per "main". "Main" resta quindi il bucket di
-    // default per qualsiasi etichetta che non sia esplicitamente
-    // preliminary/early (o mancante).
-    const early = card.filter((b) => (b.sezione || "").toLowerCase().startsWith("early"));
-    const prelim = card.filter((b) => (b.sezione || "").toLowerCase().startsWith("preliminary"));
-    const main = card.filter((b) => !early.includes(b) && !prelim.includes(b));
-    const contestoEvento = { evento: ev.evento, data: ev.data, luogo, passato: ev.stato === "passato" };
-    const fasi = [["main", main, "Main card"], ["prelims", prelim, "Prelims"], ["early", early, "Early prelims"]]
-      .filter(([, lista]) => lista.length)
-      .map(([chiave, , etichetta]) => [chiave, etichetta]);
-    cardBox.innerHTML = barraFasi(fasi)
-      + sezioneCard("Main Card", main, rosterCompleto, true, contestoEvento, idxClassifiche, "main")
-      + sezioneCard("Preliminary Card", prelim, rosterCompleto, false, contestoEvento, idxClassifiche, "prelims")
-      + sezioneCard("Early Preliminary Card", early, rosterCompleto, false, contestoEvento, idxClassifiche, "early");
-    attivaFiltroFasi(cardBox);
-  } else {
-    cardBox.innerHTML = `<div class="empty-state">Card non ancora disponibile per questo evento.</div>`;
+  const classifica = (m, x) => { if (!classifiche || passato) return ""; const p = idx.get(chiaveClassifica(m.b.categoria, x.nome)); return p === "C" ? "Campione" : p ? `N. ${p}` : "Non in classifica"; };
+  const sotto = (m, x) => `<span>${esc(x.record || "Record non disponibile")}${classifica(m, x) ? `<br>${classifica(m, x)}` : ""}</span>`;
+  const titoloInPalio = (b) => /for the .*(title|championship)/i.test(b.note || "") ? ", titolo in palio" : "";
+  const riga = (m) => {
+    const i = card.indexOf(m), posto = m.fase === "main" ? ["Main event", "Co-main event"][card.filter((x) => x.fase === "main").indexOf(m)] : "", cat = `${esc(posto ? [posto, minuscolo(m.peso)].filter(Boolean).join(", ") : m.peso)}${titoloInPalio(m.b)}`;
+    const volti = `<span class="fc">${ritratto(m.a)}</span><span class="fc">${ritratto(m.z)}</span>`;
+    if (finito(m)) {
+      const e = esito(m.b), pari = senzaVincitore(m.b.metodo), s = schedaIncontro(m.b), nome = (x) => x.slug ? `<a href="${pagina(x)}">${esc(x.nome)}</a>` : esc(x.nome);
+      return `<div class="inc ris${pari ? " pari" : ""}"><div class="ri">${volti}<span class="d">${nome(m.a)}</span><span class="d">${nome(m.z)}</span><small><span>${cat}</span></small></div><p class="re"><strong>${esc(e.testo)}</strong>${e.cartellini ? `<br>Cartellini: ${esc(e.cartellini)}` : ""}</p>${s ? `<a class="piu" href="${s}">Scheda dell'incontro</a>` : ""}</div>`;
+    }
+    const on = !passato && aperto === m.chiave, corpo = `${volti}<span class="d">${esc(m.a.cognome)}</span><span class="d">${esc(m.z.cognome)}</span><small class="mt">${sotto(m, m.a)}${sotto(m, m.z)}</small><small><span>${m.b.inCorso ? `<em class="adesso">In corso</em> ` : ""}${cat}</span>${passato ? "" : `<span class="ap">${on ? "Chiudi" : "Confronta"}</span>`}</small>`;
+    return passato ? `<div class="inc"><div class="ri">${corpo}</div></div>` : `<div class="inc${on ? " on" : ""}"><button data-i="${i}" aria-expanded="${on}">${corpo}</button>${on ? confronto({ a: m.a, b: m.z }, pagina) : ""}</div>`;
+  };
+  const sezioni = () => {
+    if (!card.length) return `<section><h2>La card</h2><p>${passato ? "La card di questa serata non è disponibile." : "Gli incontri non sono ancora stati annunciati."}</p></section>`;
+    return FASI.map(([f, , nome]) => { const l = card.filter((m) => m.fase === f); return l.length ? `<section id="fase-${f}"><h2>${nome}</h2>${l.map(riga).join("")}</section>` : ""; }).join("");
+  };
+
+  out.innerHTML = `${testa()}<div id="ap"></div><div id="tp"></div><div id="cardd"></div><div id="bil"></div><div id="riassunto"></div><section><a class="piu" href="eventi.html">Tutti gli eventi</a></section>`;
+  const disegnaCard = () => {
+    $("#cardd").innerHTML = sezioni();
+    const m = card.find((x) => x.chiave === aperto), box = $("#cardd .cf2");
+    if (m && box) Promise.all([storico(m.a), storico(m.z)]).then(([a, b]) => { if (box.isConnected) monta(box, { a: m.a, b: m.z }, a, b); });
+  };
+  const disegnaTutto = () => { $("#ap").innerHTML = apertura(); $("#tp").innerHTML = tempi(); $("#bil").innerHTML = bilancio(); disegnaCard(); const c = $("#ap .conto"); if (c) conto(c, primo); };
+  disegnaTutto();
+
+  out.addEventListener("click", async (e) => {
+    const v = e.target.closest("[data-vai]");
+    if (v) return $(`#fase-${v.dataset.vai}`).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+    const b = e.target.closest(".inc>button"); if (!b) return;
+    const m = card[+b.dataset.i];
+    for (const x of [m.a, m.z]) aggiornaRecord(x, await storico(x));
+    const y = b.getBoundingClientRect().top;
+    aperto = aperto === m.chiave ? null : m.chiave;
+    disegnaCard();
+    const n = $(`#cardd button[data-i="${card.indexOf(m)}"]`);
+    if (n) { scrollBy(0, n.getBoundingClientRect().top - y); n.focus({ preventScroll: true }); }
+  });
+
+  // Durante la serata i risultati si aggiornano da soli, senza ricaricare la pagina
+  if (inDiretta()) {
+    let impronta = JSON.stringify(card.map((m) => m.b));
+    const giro = setInterval(async () => {
+      if (document.hidden) return;
+      if (!inDiretta()) return clearInterval(giro);
+      const nuova = prepara(await conRisultatiEspn(base, ev)), i = JSON.stringify(nuova.map((m) => m.b));
+      if (i !== impronta) { impronta = i; card = nuova; disegnaTutto(); }
+    }, 60000);
   }
 
-  const riassuntoBox = document.getElementById("riassunto");
   const dati = ev.link ? await riassuntoWikipedia(ev.link) : null;
-
-  if (dati && dati.extract) {
+  if (dati?.extract) {
     const tradotto = await traduciInItaliano(dati.extract);
-    const nota = tradotto
-      ? "Riassunto automatico da Wikipedia, tradotto dall'inglese (fonte originale)."
-      : "Riassunto automatico da Wikipedia (in inglese, fonte originale: la traduzione non è riuscita).";
-    riassuntoBox.innerHTML = `
-      <div class="section-title">Riassunto</div>
-      <div style="display:flex; gap:18px; align-items:flex-start;">
-        ${dati.thumbnail ? `<img src="${dati.thumbnail.source}" alt="" style="width:120px; border-radius:var(--radius-sm); flex-shrink:0;">` : ""}
-        <p style="color:var(--text-secondary); line-height:1.7;">${tradotto || dati.extract}</p>
-      </div>
-      <p style="margin-top:14px; font-size:11.5px; color:var(--text-muted);">${nota}</p>
-    `;
-  } else {
-    riassuntoBox.innerHTML = "";
+    $("#riassunto").innerHTML = `<section><h2>In breve</h2><p class="rs">${esc(tradotto || dati.extract)}</p><p class="cn">${tradotto ? "Da Wikipedia, tradotto in automatico dall'inglese." : "Da Wikipedia, in inglese: la traduzione non è riuscita."}</p></section>`;
   }
 }
 

@@ -1,5 +1,5 @@
 // Dati della home: prossimo evento, card, classifiche, notizie. Legge i file gia' presenti in data/.
-import { fetchJSON as j, slugDaLink } from "./common.js?v=202610181710";
+import { fetchJSON as j, slugDaLink } from "./common.js?v=202701011617";
 export const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 export const PESI = {
   Flyweight: ["Pesi mosca", 57], Bantamweight: ["Pesi gallo", 61], Featherweight: ["Pesi piuma", 66], Lightweight: ["Pesi leggeri", 70],
@@ -10,7 +10,7 @@ export const peso = (c) => { const k = Object.keys(PESI).find((x) => x.toLowerCa
 
 const fmt = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Rome", hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" });
 const offset = (t) => { const p = Object.fromEntries(fmt.formatToParts(new Date(t)).map((x) => [x.type, x.value])); return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute) - t; };
-function inizio(ev, chiave) {
+export function inizio(ev, chiave) {
   const o = ev.orari?.[chiave], b = new Date(ev.data);
   if (!o?.italia || isNaN(b)) return null;
   const [h, m] = o.italia.split(":").map(Number);
@@ -18,19 +18,27 @@ function inizio(ev, chiave) {
   return v - offset(v - offset(v));
 }
 export const data = (t, o) => new Date(t).toLocaleString("it-IT", { timeZone: "Europe/Rome", ...o });
-const pulito = (n) => String(n || "").replace(/\s*\((c|ic)\)\s*/gi, "").trim();
+export const pulito = (n) => String(n || "").replace(/\s*\((c|ic)\)\s*/gi, "").trim();
 const cognome = (n) => pulito(n).split(" ").slice(1).join(" ") || pulito(n);
 const vittorie = (r) => { const m = /^(\d+)/.exec(r || ""); return m ? +m[1] : null; };
+
+// Dal nome (e dal link, se c'e') alla scheda. Molti atleti dei preliminari nella card
+// non hanno il link: si cercano per nome. Chi compare due volte: vale la riga con il record.
+export const chiaveNome = (n) => pulito(n).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]/g, "");
+export function cercaAtleta(roster) {
+  const perLink = new Map(), perNome = new Map();
+  for (const r of roster) for (const [m, k] of [[perLink, r.link && slugDaLink(r.link)], [perNome, chiaveNome(r.nome)]]) if (k && (!m.has(k) || (!m.get(k).record_mma && r.record_mma))) m.set(k, r);
+  return (nome, link) => {
+    const r = (link && perLink.get(slugDaLink(link))) || perNome.get(chiaveNome(nome));
+    return { nome: pulito(nome), cognome: cognome(nome), slug: r?.slug, foto: r?.foto_espn || null, record: r?.record_mma || null, vinte: vittorie(r?.record_mma), altezza: r?.altezza_cm || null, allungo: r?.reach_cm || null, eta: r?.eta ? +r.eta : null };
+  };
+}
 
 export async function carica() {
   const [eventi, roster, classifiche, news] = await Promise.all([
     j("data/eventi.json"), j("data/roster.json"), j("data/classifiche.json"), j("data/news.json")]);
-  const perLink = new Map(roster.filter((r) => r.link).map((r) => [r.link, r]));
   const perSlug = new Map(roster.map((r) => [r.slug, r]));
-  const atleta = (nome, link) => {
-    const r = link ? perLink.get(link) : null;
-    return { nome: pulito(nome), cognome: cognome(nome), slug: r?.slug, foto: r?.foto_espn || null, record: r?.record_mma || null, vinte: vittorie(r?.record_mma), altezza: r?.altezza_cm || null, allungo: r?.reach_cm || null, eta: r?.eta ? +r.eta : null };
-  };
+  const atleta = cercaAtleta(roster);
   const ora = Date.now();
   const futuri = eventi.filter((e) => e.stato === "programmato" && e.link)
     .map((e) => { const s = ["early_prelims", "prelims", "main_card"].map((k) => inizio(e, k)).filter(Boolean); return { ...e, primo: s[0], main: s[s.length - 1], href: `evento.html?slug=${slugDaLink(e.link)}`, citta: String(e.luogo || "").split(",")[0].trim() }; })
@@ -70,3 +78,6 @@ export function adatta(el, max = 400) {
 // Ritratto scontornato ESPN: se manca o non si carica, resta solo il nome.
 export const ritratto = (x, classe = "", subito = false) => /^https:\/\//.test(x?.foto || "") ? `<img class="${classe}" src="${esc(x.foto)}" alt="" width="600" height="436"${subito ? "" : ' loading="lazy"'} onerror="this.remove()">` : "";
 export const sicuro = (u) => /^https?:\/\//i.test(u || "") ? esc(u) : "#";
+const piu = (x, d) => d > 0 ? `<small>+${d}${x.u === "anni" ? (d === 1 ? " anno" : " anni") : x.u ? ` ${x.u}` : ""}</small>` : "";
+// Il confronto che si apre sotto un incontro; il riquadro .cf2 lo riempie come-finisce.js
+export const confronto = (m, pagina = (x) => `lottatore/${x.slug}.html`) => `<div class="cf">${righe(m).map((x) => `<div class="rg"><p><b>${x.a}${piu(x, x.a - x.b)}</b><span>${x.nome}</span><b>${piu(x, x.b - x.a)}${x.b}</b></p><div class="br"><i style="--v:${x.a / x.max}"></i><i style="--v:${x.b / x.max}"></i></div></div>`).join("") || "<p>Le misure di questi due atleti non sono ancora disponibili.</p>"}<div class="cf2"></div>${m.a.slug && m.b.slug ? `<div class="lk"><a href="${pagina(m.a)}">Scheda di ${esc(m.a.cognome)}</a><a href="${pagina(m.b)}">Scheda di ${esc(m.b.cognome)}</a></div>` : ""}</div>`;

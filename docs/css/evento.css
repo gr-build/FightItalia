@@ -1,0 +1,60 @@
+/* Pagina evento: si aggiunge a home.css (stessi colori e caratteri). */
+#home .pe{padding-top:28px;min-height:80vh}
+#home .eh h1{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:clamp(50px,14vw,120px);line-height:.95;letter-spacing:0;text-transform:none;color:var(--testo);text-wrap:balance}
+#home .eh h1 span{display:block;font:600 18px/1.3 "Schibsted Grotesk",sans-serif;margin-bottom:8px}
+#home .eh h1 i{position:absolute;clip-path:inset(50%)}
+#home .eh p{margin-top:14px;font-size:16px;color:var(--quieto)}
+#home .eh strong{color:var(--testo);font-size:18px}
+#home .eh strong{display:inline-block}#home .eh strong::first-letter{text-transform:uppercase}
+/* i due volti del main event, uno di fronte all'altro */
+#home .vl{display:grid;grid-template-columns:1fr 1fr;height:clamp(190px,52vw,420px);margin:20px -20px 0;overflow:hidden;background:radial-gradient(ellipse 62% 92% at 50% 62%,#5a5a5a,#1a1a1a 55%,#000 82%)}
+#home .vl span{position:relative}
+#home .vl img{position:absolute;bottom:0;width:128%;max-width:none}
+#home .vl span:first-child img{right:-12%}
+#home .vl span:last-child img{left:-12%;transform:scaleX(-1)}
+#home .vl.vinto span:last-child{filter:grayscale(1) brightness(.5)}
+#home .vl.vinto span:first-child{z-index:1}
+#home .conto.cd{position:static;transform:none;margin:0 -20px;animation:none}
+#home .cd.dir{margin:0 -20px;padding:14px 20px;background:var(--rosso);color:#fff;font:900 34px/1 "Big Shoulders Display",sans-serif;text-align:center}
+#home .es{background:var(--rosso);color:#fff;margin:0 -20px;padding:18px 20px 20px}
+#home .es .d{font-size:clamp(38px,10vw,72px);line-height:.98;text-wrap:balance}
+#home .es em{font:600 18px/1 "Schibsted Grotesk",sans-serif;vertical-align:middle}
+#home .es p+p{font-size:17px;font-weight:600;margin-top:10px}
+/* orari: ogni riga porta alla sua parte di card */
+#home .tp{margin-top:28px}
+#home .tp button{display:flex;align-items:center;gap:18px;width:100%;min-height:68px;padding:10px 0;border-top:1px solid var(--riga)}
+#home .tp button:last-child{border-bottom:1px solid var(--riga)}
+#home .tp button:active{background:var(--piano)}
+#home .tp b{font:900 54px/.9 "Big Shoulders Display",sans-serif;font-variant-numeric:tabular-nums;min-width:122px}
+#home .tp strong{display:block;font-size:18px;line-height:1.25;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+#home .tp small{font-size:15px;color:var(--quieto)}
+#home section[id]{scroll-margin-top:0}
+#home .tp.corto{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:12px}#home .tp.corto strong{font-size:16px}
+/* incontri */
+#home .inc small.mt{align-items:flex-start;line-height:1.4}
+#home .inc small.mt span:last-child{text-align:right}
+#home .ap{color:var(--testo);text-decoration:underline;text-underline-offset:4px}
+#home .adesso{background:var(--rosso);color:#fff;font-style:normal;font-weight:600;padding:2px 7px;margin-right:4px}
+#home .ri{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;padding:14px 0 0;align-items:end}
+#home .ris .d{line-height:1;align-self:start}
+#home .ris .d a{display:flex;align-items:center;min-height:44px}
+#home .ris .d:nth-child(4) a{justify-content:flex-end}
+#home .ris:not(.pari) .d:nth-child(4){color:var(--quieto)}
+#home .ris:not(.pari) .fc:nth-child(2){filter:grayscale(1) brightness(.5)}
+#home .re{font-size:15px;line-height:1.45;color:var(--quieto);padding:4px 0 6px}
+#home .re strong{font-size:17px;color:var(--testo)}
+#home .ris:not(:has(.piu)) .re{padding-bottom:18px}
+#home .bl{display:flex;flex-wrap:wrap;gap:16px 34px}
+#home .bl p{font-size:16px}
+#home .bl b{display:block;font:900 84px/.9 "Big Shoulders Display",sans-serif}
+#home .rs{font-size:17px;line-height:1.6;max-width:40em}
+#home .pe table{width:100%;border-collapse:collapse;margin-top:10px}#home .pe td,#home .pe th{padding:10px 8px 10px 0;border-top:1px solid var(--riga);text-align:left;font-size:15px}
+@media(min-width:860px){
+#home .vl,#home .cd,#home .conto.cd,#home .es{margin-left:0;margin-right:0}
+#home .vl{height:440px}#home .vl img{width:min(112%,620px)}#home .vl span:first-child img{right:0}#home .vl span:last-child img{left:0}
+#home .conto.cd{gap:40px;padding:10px 0 14px}
+#home .tp:not(.corto){display:flex;gap:40px}#home .tp button{border-bottom:1px solid var(--riga)}
+#home .es{display:flex;justify-content:space-between;align-items:end;gap:30px}
+}
+@media(max-width:359px){#home .tp b{font-size:44px;min-width:100px}}
+#home #ap>.es:first-child{margin-top:24px}

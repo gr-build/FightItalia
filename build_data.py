@@ -10,6 +10,7 @@ acceso) — ogni lottatore diventa un file JSON separato in
 docs/data/lottatori/<slug>.json, scaricato dal browser solo quando serve.
 """
 
+import allinea_record
 import json
 import re
 import time
@@ -1018,6 +1019,7 @@ if __name__ == "__main__":
     genera_card_eventi(eventi)
     aggiorna_da_espn()  # dopo Wikipedia: per gli eventi in arrivo vince ESPN
     genera_lottatori_extra()
+    allinea_record.allinea()  # prima dei giochi, che usano il record del roster
     genera_dati_giochi()
     try:
         import build_europa_incontri

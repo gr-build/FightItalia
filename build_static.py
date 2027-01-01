@@ -93,7 +93,7 @@ def testa(base_html, *, titolo, descrizione, canonical, jsonld, slug, immagine=N
     h = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda m: m.group(1) + canonical + m.group(2), h, count=1)
     ld = json.dumps(jsonld, ensure_ascii=False)
     h = h.replace("</head>", f'<script type="application/ld+json">{ld}</script>\n</head>', 1)
-    h = h.replace("<body>", f'<body data-slug="{esc(slug)}">', 1)
+    h = h.replace("<body", f'<body data-slug="{esc(slug)}"', 1)
     return h
 
 
@@ -298,7 +298,7 @@ def contenuto_evento(ev, card, roster_slugs, schede=None):
                       f"<td>{esito_html}</td></tr>")
         tabella = ('<h2>Card e risultati</h2><table><thead><tr><th>Categoria</th><th>Incontro</th><th>Esito</th></tr></thead>'
                    f'<tbody>{righe}</tbody></table>')
-    return (f'<section class="hero" style="padding:44px 0 24px;"><h1>{esc(nome)}</h1></section>'
+    return (f'<header class="eh"><h1>{esc(nome)}</h1></header>'
             f'<p>{" ".join(frasi)}</p>{tabella}'
             '<p><a href="eventi.html">Tutti gli eventi</a> · <a href="giochi.html">Giochi</a></p>'
             '<noscript><p>Per la scheda interattiva completa serve JavaScript.</p></noscript>')
