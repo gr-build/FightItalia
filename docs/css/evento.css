@@ -58,4 +58,4 @@
 }
 @media(max-width:359px){#home .tp b{font-size:44px;min-width:100px}}
 #home #ap>.es:first-child{margin-top:24px}
-#home .tp.corto,#home .tp.corto>*{border:0}
+#home .tp.corto button:nth-child(n){border:0}
