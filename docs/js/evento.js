@@ -1,8 +1,8 @@
 // Pagina di un evento: orari in Italia, card con confronto, risultati.
 // Stile in css/home.css (comune alla home) e css/evento.css.
-import { fetchJSON, renderChrome, slugDaLink, impostaMetaPagina, traccia } from "./common.js?v=202701011617";
-import { esc, peso, data, inizio, pulito, chiaveNome, cercaAtleta, confronto, conto, ritratto } from "./home-dati.js?v=202701011617";
-import { storico, aggiornaRecord, monta } from "./come-finisce.js?v=202701011617";
+import { fetchJSON, renderChrome, slugDaLink, impostaMetaPagina, traccia } from "./common.js?v=202701020209";
+import { esc, peso, data, inizio, pulito, chiaveNome, cercaAtleta, confronto, conto, ritratto } from "./home-dati.js?v=202701020209";
+import { storico, aggiornaRecord, monta } from "./come-finisce.js?v=202701020209";
 
 renderChrome("eventi");
 const $ = (s, r = document) => r.querySelector(s);

@@ -4,8 +4,8 @@
 // nello stesso giorno vede le stesse cinque domande con le stesse opzioni
 // nello stesso ordine. Niente premi, soldi o pronostici.
 
-import { renderChrome, tracciaGioco, fetchJSON } from "./common.js?v=202701011617";
-import { leggi, scrivi, condividi, oggiItalia, casualeConSeme, SITO } from "./giochi-comuni.js?v=202701011617";
+import { renderChrome, tracciaGioco, fetchJSON } from "./common.js?v=202701020209";
+import { leggi, scrivi, condividi, oggiItalia, casualeConSeme, SITO } from "./giochi-comuni.js?v=202701020209";
 
 renderChrome("giochi");
 

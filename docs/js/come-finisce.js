@@ -1,7 +1,7 @@
 // "Come puo' finire": come vincono e come perdono i due atleti, contati dallo storico
 // in data/lottatori/. Solo incontri gia' disputati: nessun pronostico.
-import { fetchJSON } from "./common.js?v=202701011617";
-import { esc } from "./home-dati.js?v=202701011617";
+import { fetchJSON } from "./common.js?v=202701020209";
+import { esc } from "./home-dati.js?v=202701020209";
 
 const MODI = [["ko", "KO"], ["sub", "Sottomissione"], ["dec", "Decisione"]];
 const totale = (r) => (/^\s*\d/.test(r || "") ? r.match(/\d+/g).reduce((a, n) => a + +n, 0) : null);

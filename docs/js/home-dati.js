@@ -1,5 +1,5 @@
 // Dati della home: prossimo evento, card, classifiche, notizie. Legge i file gia' presenti in data/.
-import { fetchJSON as j, slugDaLink } from "./common.js?v=202701011617";
+import { fetchJSON as j, slugDaLink } from "./common.js?v=202701020209";
 export const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 export const PESI = {
   Flyweight: ["Pesi mosca", 57], Bantamweight: ["Pesi gallo", 61], Featherweight: ["Pesi piuma", 66], Lightweight: ["Pesi leggeri", 70],

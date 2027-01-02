@@ -180,3 +180,14 @@ body.home-angoli{--fondo:#000;--testo:#fff;--piano:#191919;--quieto:#b0b0b0;--ri
 #home .cn{font-size:14.5px;color:var(--quieto);margin-top:14px}
 @media(min-width:860px){#home .cf{max-width:760px;margin:0 auto}}
 #home .cf small{display:inline;margin-top:0}#home .cr b,#home .rg p b{white-space:nowrap}
+/* computer: i due atleti vicini e piu' grandi, non ai bordi dello schermo */
+@media(min-width:860px){
+#home .inc>button,#home .inc .ri,#home .inc .re,#home .inc .cf{width:100%;max-width:680px;margin-left:auto;margin-right:auto}
+#home .inc .piu{margin-left:max(0px,calc(50% - 340px))}
+#home .inc>button,#home .inc .ri{grid-template-columns:1fr 1fr;padding-top:22px}
+#home .inc .fc,#home .inc.on .fc{height:190px}#home .inc .fc img,#home .inc.on .fc img{width:262px}
+#home .inc .fc:empty::before{width:200px;height:164px}
+#home .inc .d,#home .inc.on .d{font-size:48px}
+#home .inc small{font-size:16px}
+#home .inc>button:hover{background:#0d0d0d}
+}
