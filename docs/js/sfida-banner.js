@@ -1,5 +1,5 @@
 // Fascia "Sfida del giorno" in home: numero della sfida e, se hai gia' giocato oggi, il tuo risultato.
-import { leggi, oggiItalia } from "./giochi-comuni.js?v=202701020209";
+import { leggi, oggiItalia } from "./giochi-comuni.js?v=202701020211";
 
 const EPOCA = Date.UTC(2026, 9, 19); // come in sfida.js: sfida n. 1 = 19/10/2026
 const box = document.getElementById("sfida-banner");

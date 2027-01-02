@@ -1,4 +1,4 @@
-import { fetchJSON, slugDaLink } from "./common.js?v=202701020209";
+import { fetchJSON, slugDaLink } from "./common.js?v=202701020211";
 
 // Riquadro "Prossimi eventi" della home (a destra sul computer, a carte da scorrere sul telefono): i prossimi 4 eventi
 // programmati, con link alla scheda o a "Vedi tutti gli eventi" (eventi.html).

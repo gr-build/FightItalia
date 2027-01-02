@@ -1,6 +1,6 @@
-import { renderChrome } from "./common.js?v=202701020209";
-import { ORGANIZZAZIONI } from "./europa-data.js?v=202701020209";
-import { caricaIncontri, linkLottatore, dataIt } from "./europa-incontri.js?v=202701020209";
+import { renderChrome } from "./common.js?v=202701020211";
+import { ORGANIZZAZIONI } from "./europa-data.js?v=202701020211";
+import { caricaIncontri, linkLottatore, dataIt } from "./europa-incontri.js?v=202701020211";
 
 renderChrome("europa");
 

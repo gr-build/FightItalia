@@ -1,4 +1,4 @@
-import { fetchJSON, renderChrome, icon } from "./common.js?v=202701020209";
+import { fetchJSON, renderChrome, icon } from "./common.js?v=202701020211";
 
 renderChrome("news");
 

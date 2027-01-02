@@ -1,4 +1,4 @@
-import { fetchJSON, renderChrome } from "./common.js?v=202701020209";
+import { fetchJSON, renderChrome } from "./common.js?v=202701020211";
 
 renderChrome("lottatori");
 
