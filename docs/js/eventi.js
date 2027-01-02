@@ -1,4 +1,4 @@
-import { fetchJSON, renderChrome, icon, slugDaLink, debounce } from "./common.js?v=202701011617";
+import { fetchJSON, renderChrome, icon, slugDaLink, debounce } from "./common.js?v=202701020209";
 
 renderChrome("eventi");
 

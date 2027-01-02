@@ -1,8 +1,8 @@
 // Home "gli angoli". I testi fissi e i link per Google stanno in index.html.
-import { renderChrome } from "./common.js?v=202701011617";
-import { leggi, oggiItalia } from "./giochi-comuni.js?v=202701011617";
-import { carica, confronto, conto, adatta, data, esc, sicuro, ritratto } from "./home-dati.js?v=202701011617";
-import { storico, aggiornaRecord, monta } from "./come-finisce.js?v=202701011617";
+import { renderChrome } from "./common.js?v=202701020209";
+import { leggi, oggiItalia } from "./giochi-comuni.js?v=202701020209";
+import { carica, confronto, conto, adatta, data, esc, sicuro, ritratto } from "./home-dati.js?v=202701020209";
+import { storico, aggiornaRecord, monta } from "./come-finisce.js?v=202701020209";
 renderChrome("database");
 const $=(s,r=document)=>r.querySelector(s);
 const D=await carica(),{ev,card,divisioni}=D,M=card[0];
